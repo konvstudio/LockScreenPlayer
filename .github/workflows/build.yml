@@ -6,6 +6,24 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: unzip -o '*.zip'
+      - run: |
+          cat > settings.gradle.kts <<'EOF'
+          pluginManagement {
+            repositories {
+              google()
+              maven("https://maven-central.storage-download.googleapis.com/maven2/")
+              gradlePluginPortal()
+            }
+          }
+          dependencyResolutionManagement {
+            repositories {
+              google()
+              maven("https://maven-central.storage-download.googleapis.com/maven2/")
+            }
+          }
+          rootProject.name = "ytlock-probe"
+          include(":app")
+          EOF
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
